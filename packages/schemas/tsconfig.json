@@ -1,0 +1,9 @@
+{
+  "extends": "@nexus/typescript-config/base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
+  "exclude": ["node_modules", "dist"],
+  "include": ["src"]
+}

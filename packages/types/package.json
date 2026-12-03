@@ -1,0 +1,30 @@
+{
+  "name": "@nexus/types",
+  "version": "1.0.0",
+  "license": "MIT",
+  "sideEffects": false,
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "lint": "eslint src/",
+    "clean": "git clean -xdf .cache .turbo dist node_modules",
+    "format": "prettier --check . --ignore-path ../../.gitignore",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@babel/core": "8.0.1",
+    "@babel/eslint-parser": "8.0.1",
+    "@babel/preset-typescript": "8.0.1",
+    "@nexus/eslint-config": "workspace:*",
+    "@nexus/prettier-config": "workspace:*",
+    "@nexus/typescript-config": "workspace:*",
+    "eslint": "10.9.1",
+    "typescript": "7.0.2"
+  }
+}

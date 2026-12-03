@@ -1,0 +1,31 @@
+{
+  "name": "@nexus/web",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings 0",
+    "check-types": "next typegen && tsc --noEmit",
+    "format": "prettier --write src/",
+    "clean": "git clean -xdf .cache .turbo .next dist node_modules"
+  },
+  "dependencies": {
+    "@nexus/ui": "workspace:*",
+    "next": "16.3.8",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@nexus/eslint-config": "workspace:*",
+    "@nexus/prettier-config": "workspace:*",
+    "@nexus/typescript-config": "workspace:*",
+    "@types/node": "26.4.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "eslint": "10.9.1",
+    "typescript": "7.0.2"
+  }
+}

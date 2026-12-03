@@ -1,0 +1,24 @@
+{
+  "name": "@nexus/tailwind-config",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "clean": "git clean -xdf .cache .turbo node_modules",
+    "format": "prettier --check . --ignore-path ../../.gitignore"
+  },
+  "exports": {
+    "./style.css": "./style.css"
+  },
+  "prettier": "@nexus/prettier-config",
+  "dependencies": {
+    "tailwindcss": "^4.1.13",
+    "tw-animate-css": "^1.3.8"
+  },
+  "devDependencies": {
+    "@nexus/eslint-config": "workspace:*",
+    "@nexus/prettier-config": "workspace:*",
+    "prettier": "^3.6.2"
+  }
+}
