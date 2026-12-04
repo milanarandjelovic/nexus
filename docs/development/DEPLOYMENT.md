@@ -14,7 +14,7 @@ Nexus V1 targets deployment of `@nexus/web` as a **Node-compatible** Next.js app
 | **Backups**        | Daily automated backups **before the first real invoice**; restore tested ([ADR-024](../DECISIONS.md#adr-024--quality-baseline-from-m01-tests-ci-backups-observability)) |
 | **Monitoring**     | Error tracking + structured logs from the first deploy                                                                                                                   |
 
-Do **not** require Supabase as the deployment platform. Postgres is a generic dependency.
+Do **not** require a specific database platform. Postgres is a generic dependency.
 
 ## Database migrations in deploy
 
@@ -45,7 +45,7 @@ Required from M0.1 ([ADR-024](../DECISIONS.md#adr-024--quality-baseline-from-m01
 
 ## ORM stack in production
 
-- **Drizzle ORM** + **postgres.js** only — no Prisma engines or Supabase client for core CRUD.
+- **Drizzle ORM** + **postgres.js** only for core CRUD.
 
 ## Related docs
 

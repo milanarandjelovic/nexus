@@ -6,8 +6,12 @@
     "dev": "bun x turbo run dev",
     "lint": "bun x turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "clean": "bun x turbo run clean && rm -rf .turbo node_modules",
     "check-types": "bun x turbo run check-types",
-    "clean": "bun x turbo run clean && rm -rf .turbo node_modules"
+    "db:generate": "bun run --filter=@nexus/db db:generate",
+    "db:migrate": "bun x turbo run db:migrate --filter=@nexus/db",
+    "db:check": "bun run --filter=@nexus/db db:check",
+    "db:studio": "bun run --filter=@nexus/db db:studio"
   },
   "devDependencies": {
     "@babel/core": "8.0.1",

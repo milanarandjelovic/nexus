@@ -6,25 +6,23 @@ Record of significant technical decisions. When reversing a decision, add a new 
 
 - **Status:** Accepted
 - **Context:** Nexus needs relational data, strong constraints, and decimal-safe money fields.
-- **Decision:** Use **native PostgreSQL** (self-hosted, managed Postgres, or equivalent). No Supabase-specific database features as a requirement.
+- **Decision:** Use **native PostgreSQL** (self-hosted, managed Postgres, or equivalent). No vendor-specific database platform features as a requirement.
 - **Consequences:** Connection strings and migrations are app-owned; authorization is enforced in application code, not assumed from the host.
 
-## ADR-002 — Drizzle ORM (replaces Prisma in planned architecture)
+## ADR-002 — Drizzle ORM
 
 - **Status:** Accepted (2025-12-01)
-- **Context:** Early planning considered Prisma for schema and migrations. The stack is now finalized before substantial application schema landings.
+- **Context:** The data-layer stack is finalized before substantial application schema lands.
 - **Decision:**
   - **ORM:** Drizzle ORM with TypeScript schema definitions.
   - **Driver:** postgres.js.
   - **Migrations:** Drizzle Kit; SQL migrations in version control under `packages/db/drizzle/migrations/`.
-  - **Do not** introduce Prisma or Prisma migrations in new work.
+  - **Do not** introduce another ORM or migration tool in new work.
 - **Rationale:** Schema-as-TypeScript, explicit SQL migrations, light runtime, and alignment with Zod-heavy validation in `@nexus/schemas`.
 - **Consequences:**
   - Implement `@nexus/db` (`packages/db/`) per [architecture/DATABASE_SCHEMA.md](./architecture/DATABASE_SCHEMA.md).
   - Financial writes use transactions and `NUMERIC` columns.
   - No automatic row-level security from the ORM; see [architecture/AUTHENTICATION_AND_SECURITY.md](./architecture/AUTHENTICATION_AND_SECURITY.md).
-
-**Historical note:** Prisma may appear in external references or old notes; it is **not** part of the official Nexus stack and is **not** installed in this repository as of the Drizzle decision.
 
 ## ADR-003 — Auth.js for authentication
 

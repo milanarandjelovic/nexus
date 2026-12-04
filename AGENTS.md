@@ -23,7 +23,7 @@ Instructions for AI coding agents working in this repository.
 - **Shared code:** `packages/db`, `packages/constants`, `packages/types`, `packages/schemas`, `packages/ui`; configs in `tooling/`.
 - **Database:** Drizzle ORM in `@nexus/db` (`packages/db`) — not in `apps/web`.
 - **Imports in apps:** `@/*` → `apps/web/src/*` where configured.
-- **Stack (data layer):** PostgreSQL, Drizzle Kit, postgres.js, Auth.js in `apps/web`, Zod in `@nexus/schemas` — **not** Prisma or Supabase ORM.
+- **Stack (data layer):** PostgreSQL, Drizzle Kit, postgres.js, Auth.js in `apps/web`, Zod in `@nexus/schemas`.
 
 ## V1 guardrails (details in `docs/`)
 

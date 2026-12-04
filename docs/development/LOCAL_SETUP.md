@@ -4,7 +4,7 @@
 
 - **Bun** (see root `packageManager` in `package.json`)
 - **Node** ≥ 24 (engines)
-- **PostgreSQL** — local install or Docker (standard Postgres, not Supabase-specific tooling)
+- **PostgreSQL** — local install or Docker (standard Postgres)
 
 ## Monorepo bootstrap
 
