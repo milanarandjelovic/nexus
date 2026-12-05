@@ -18,8 +18,8 @@ ls apps packages tooling; cat docs/PROJECT_STATUS.md; git log --oneline -10
 | Layer                | Snapshot (2026-12-03): verify before relying on it                                                     |
 | -------------------- | ------------------------------------------------------------------------------------------------------ |
 | Monorepo / tooling   | **Exists**: Bun 1.3.8, Turborepo 2.11, `tooling/*` configs                                             |
-| `apps/web`           | **Exists**: Next.js 16.3.8 / React 19.2.8, create-turbo starter page only                              |
-| Shared packages      | **Exist**: `@nexus/constants`, `@nexus/types`, `@nexus/schemas` (Zod 3.25), `@nexus/ui` (stubs)        |
+| `apps/web`           | **Exists**: Next.js 16.5.0 / React 19.2.8, create-turbo starter page only                              |
+| Shared packages      | **Exist**: `@nexus/constants`, `@nexus/types`, `@nexus/schemas` (Zod 4.6.7), `@nexus/ui` (stubs)       |
 | `packages/db`        | **Empty directory.** `@nexus/db` (Drizzle + postgres.js + Drizzle Kit) is M0.1-A                       |
 | Auth, tests, CI, ops | **Planned**: Auth.js owner login (M0.2), `bun test` + Playwright, CI (M0.1-H), jobs/storage/PDF (M0.3) |
 

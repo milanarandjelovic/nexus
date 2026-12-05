@@ -6,7 +6,7 @@
 | --------------------------- | -------------------------- | -------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
 | `apps/web`                  | `@nexus/web`               | `next build`               | Next.js App Router in `src/app/`                    | Depends only on `@nexus/ui` today                        |
 | `packages/constants`        | `@nexus/constants`         | `tsup` → `dist/` (esm+cjs) | `types: ./src/index.ts`, `import: ./dist/index.mjs` | `sideEffects: false`                                     |
-| `packages/schemas`          | `@nexus/schemas`           | `tsup` → `dist/`           | same pattern; `zod` external                        | `zod ^3.25.0`                                            |
+| `packages/schemas`          | `@nexus/schemas`           | `tsup` → `dist/`           | same pattern; `zod` external                        | `zod 4.6.7`                                              |
 | `packages/types`            | `@nexus/types`             | **not built**              | `types`/`default` → `./src/index.ts`                | Type-only, source-consumed                               |
 | `packages/ui`               | `@nexus/ui`                | **not built**              | `"./*": "./src/*.tsx"` → `@nexus/ui/button`         | Starter stubs only                                       |
 | `tooling/eslint-config`     | `@nexus/eslint-config`     | —                          | `./base`, `./next-js`, `./react-internal`           |                                                          |

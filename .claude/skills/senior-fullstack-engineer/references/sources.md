@@ -6,7 +6,7 @@ Prefer sources in this order: **(1) docs bundled with the installed version** �
 
 | Tool           | Location (resolve with `node -p "require.resolve('<pkg>/package.json')"` from the consuming workspace)                                                                                                                                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Next.js 16.3.8 | `…/node_modules/next/dist/docs/` (`01-app/…`). Key guides: `data-security.md`, `authentication.md`, `content-security-policy.md`, `server-actions.md`, `caching-without-cache-components.md`, `self-hosting.md`, `production-checklist.md`, `ci-build-caching.md`, `instrumentation.md`, `open-telemetry.md` |
+| Next.js 16.5.0 | `…/node_modules/next/dist/docs/` (`01-app/…`). Key guides: `data-security.md`, `authentication.md`, `content-security-policy.md`, `server-actions.md`, `caching-without-cache-components.md`, `self-hosting.md`, `production-checklist.md`, `ci-build-caching.md`, `instrumentation.md`, `open-telemetry.md` |
 | Turborepo 2.11 | `…/node_modules/turbo/docs/` (required reading before turbo.json changes, per AGENTS.md)                                                                                                                                                                                                                     |
 
 ## Frameworks and languages

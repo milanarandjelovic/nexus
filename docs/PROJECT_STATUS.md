@@ -29,7 +29,7 @@ Monorepo **foundation is in place** (Bun, Turborepo, `@nexus/web`, shared packag
 | `db:*` commands             | **Wired** — root `bun run db:generate \| db:migrate \| db:bootstrap \| db:check \| db:studio`; Turbo tasks `db:generate`, `db:migrate` |
 | `apps/web` → `@nexus/db`    | **Wired** — `GET /api/health` (liveness) and `?ready=1` (DB ping, 503 when down); build needs no `DATABASE_URL`                        |
 | Auth.js                     | **Not installed**                                                                                                                      |
-| Zod                         | **In use** — `@nexus/schemas` (now also `databaseEnvSchema` for `DATABASE_URL`)                                                        |
+| Zod                         | **In use** (4.6.7) — `@nexus/schemas` (now also `databaseEnvSchema` for `DATABASE_URL`)                                                |
 
 Implementation matches docs starting at **M0.1** ([planning/MASTER_IMPLEMENTATION_PLAN.md](./planning/MASTER_IMPLEMENTATION_PLAN.md)).
 
@@ -45,8 +45,8 @@ Implementation matches docs starting at **M0.1** ([planning/MASTER_IMPLEMENTATIO
 | M0.1-F — Web package wiring          | **Done** (F1–F3): `@nexus/web` depends on `@nexus/db`; `/api/health`; lint + types + build green for both                                                                                                              |
 | M0.1-H — Quality baseline            | **Partly done**: H1 Turbo `test` task ✓, H2 harness ✓, H3 tenancy tests ✓, H4 CI workflow ✓ (not yet run on GitHub), H5 structured logger ✓ / **error tracking pending vendor decision**, H6 Playwright waits for M0.2 |
 
-**Next:** push and get CI green on GitHub, decide error tracking (H5), then the **M0.1-G** checklist, then M0.2.
+**Next:** push and get CI green on GitHub (audit step now blocking), decide error tracking (H5), then the **M0.1-G** checklist, then M0.2.
 
-**Security:** `bun audit` (2026-12-05) reports **2 critical + 2 high**: Next.js 16.3.8 (unauthenticated RCE via image optimization with SVG and via `use cache` typed arrays; Server Actions DoS — fixed after 16.4.0, latest 16.5.0) and Zod 3.x (memory exhaustion; fixed only in Zod ≥ 4.6.6). CI audit step is report-only until resolved.
+**Security:** 2026-12-05 — upgraded Next.js 16.3.8 → 16.5.0 and Zod 3.25 → 4.6.7; `bun audit` now reports **no high or critical** advisories (remaining: 3 moderate + 1 low in dev tooling — `minimatch` via ESLint, `esbuild` via drizzle-kit/tsup). CI audit step is now blocking at `--audit-level=high`.
 
 **Open follow-up:** `DATABASE_URL` is set in two local files — `packages/db/.env` (db scripts, tests) and `apps/web/.env.local` (Next.js). Documented in [LOCAL_SETUP.md](./development/LOCAL_SETUP.md); revisit if a single root `.env` is preferred.

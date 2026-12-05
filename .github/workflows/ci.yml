@@ -76,8 +76,6 @@ jobs:
       - name: Test
         run: bun run test
 
-      - name: Dependency audit (report only)
-        # Report-only until the current high/critical advisories are resolved;
-        # then make this blocking with --audit-level=high.
-        continue-on-error: true
+      - name: Dependency audit
+        # Fails on high or critical advisories; moderate/low are tracked manually.
         run: bun audit --audit-level=high

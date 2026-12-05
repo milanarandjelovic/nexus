@@ -18,7 +18,7 @@ Consequences:
 - **Shared helper types** (Verified, `@nexus/types`): `Brand<T, B>` for ids that must not mix (e.g. `Brand<string, 'ClientId'>`), `Nullable<T>`, `Optional<T>`, `ApiResponse<T>`, `PaginationParams`. Reuse them, don't redeclare.
 - **Constants:** `as const` objects (Verified: `APPLICATION_FEATURES_TOGGLE`, `SUPPORTED_LOCALES`). Derive unions with `(typeof X)[keyof typeof X]` (e.g. `HttpStatusCode`). Prefer these over TS `enum`.
 - **Validation lives in `@nexus/schemas`**, not inline in components or actions (ADR-004). Reusable primitives sit in `packages/schemas/src/helpers.ts` (verified: `nonEmptyString`).
-- **Zod version:** `@nexus/schemas` depends on `zod ^3.25.0`. Check the installed version (3.25.x today) before using v4-only APIs.
+- **Zod version:** `@nexus/schemas` pins `zod 4.6.7`. Use v4 idioms: top-level formats (`z.email()`, `z.url()`, `z.uuid()`, piped after `.trim()` when needed) and `error` instead of `message`.
 
 ## Where code goes
 
