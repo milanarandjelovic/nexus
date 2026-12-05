@@ -127,14 +127,14 @@ export const createClientSchema = z.object({
   email: z
     .string()
     .trim()
-    .email()
+    .pipe(z.email())
     .optional()
     .or(z.literal('').transform(() => undefined)),
   billingCurrency: z.string().trim().length(3).toUpperCase(),
 })
 export type CreateClientInput = z.infer<typeof createClientSchema>
 export const updateClientSchema = createClientSchema.extend({
-  id: z.string().uuid(),
+  id: z.uuid(),
   version: z.number().int().positive(),
 })
 ```

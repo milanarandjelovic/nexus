@@ -31,7 +31,7 @@ Aligns with [../roadmap.md](../roadmap.md) and [../vision.md](../vision.md) — 
 
 7. **Quality baseline (M0.1-H, ADR-024):** `bun test`, Postgres-backed integration tests, CI (lint, types, build, migrate on empty DB, tests), error tracking.
 
-**Non-goals:** Full business domains, subscription tables, permission engine, Prisma.
+**Non-goals:** Full business domains, subscription tables, permission engine.
 
 ### Milestone M0.2 — Auth.js (owner only)
 

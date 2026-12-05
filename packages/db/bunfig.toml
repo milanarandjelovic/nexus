@@ -1,0 +1,3 @@
+[test]
+# Points DATABASE_URL at the *_test database before tests import the client.
+preload = ["./src/testing/setup.ts"]

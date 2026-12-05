@@ -2,7 +2,7 @@
 
 ## Verified state
 
-- Next.js **16.3.8**, React **19.2.8**, App Router under `apps/web/src/app/`. ESM (`"type": "module"`), `next.config.js` is empty.
+- Next.js **16.5.0**, React **19.2.8**, App Router under `apps/web/src/app/`. ESM (`"type": "module"`), `next.config.js` is empty.
 - `src/app/layout.tsx`: root layout loading Geist Sans/Mono via `next/font/local` from `src/app/fonts/*.woff`. Metadata is still the template default.
 - `src/app/page.tsx`: the create-turbo starter page (CSS Modules in `page.module.css`, imports `Button` from `@nexus/ui/button`). It will be replaced.
 - `src/app/globals.css`: template CSS variables. **Tailwind is not wired into `apps/web` yet** (no `postcss.config`, no `@nexus/tailwind-config` import).

@@ -284,7 +284,6 @@ Use **`db.transaction()`** for invoice, payment, and related multi-table updates
 
 ## What we do not use (V1)
 
-- Prisma, Supabase ORM/client
 - `drizzle-kit push` for production instead of reviewed migrations
 - **Subscription / plan / invoice-for-SaaS** tables (future ADR when product ships)
 

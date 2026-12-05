@@ -13,8 +13,9 @@
     "clean": "git clean -xdf .cache .turbo .next dist node_modules"
   },
   "dependencies": {
+    "@nexus/db": "workspace:*",
     "@nexus/ui": "workspace:*",
-    "next": "16.3.8",
+    "next": "16.5.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },

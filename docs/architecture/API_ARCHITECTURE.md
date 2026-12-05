@@ -73,7 +73,6 @@ Do not return SQL or stack traces to clients in production.
 - Open signup endpoints
 - Client session or client-scoped JWT
 - Trusting `workspaceId` / `userId` from JSON without session checks
-- Prisma / Supabase data clients
 
 ## Related docs
 

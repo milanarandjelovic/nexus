@@ -4,7 +4,7 @@
 
 - **Bun** (see root `packageManager` in `package.json`)
 - **Node** ≥ 24 (engines)
-- **PostgreSQL** — local install or Docker (standard Postgres, not Supabase-specific tooling)
+- **PostgreSQL** — local install or Docker (standard Postgres)
 
 ## Monorepo bootstrap
 
@@ -51,10 +51,25 @@ docker run --name nexus-postgres \
   -e POSTGRES_PASSWORD=postgres \
   -e POSTGRES_DB=nexus \
   -p 5432:5432 \
-  -d postgres:16
+  -v nexus-pgdata:/var/lib/postgresql/data \
+  -d postgres:16-alpine
 ```
 
-Set `DATABASE_URL=postgres://postgres:postgres@localhost:5432/nexus`.
+The named volume keeps data if the container is removed. If port 5432 is already used (another Postgres), map a different host port, e.g. `-p 5433:5432`, and use it in `DATABASE_URL`.
+
+Put the URL in `packages/db/.env` (gitignored) — the `db:*` commands read it from there:
+
+```sh
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/nexus
+```
+
+Later: `docker start nexus-postgres` after a reboot.
+
+Create the test database once (used by `bun test` in `@nexus/db`; tests truncate every table, so they never touch `nexus`):
+
+```sh
+docker exec nexus-postgres psql -U postgres -c "CREATE DATABASE nexus_test"
+```
 
 ### Object storage (local, from M0.3)
 
@@ -67,25 +82,60 @@ docker run --name nexus-minio \
 
 Set `STORAGE_ENDPOINT=http://localhost:9000`, create a `nexus` bucket in the console (port 9001).
 
-## Database & migrations (after implementation milestone)
+## Database & migrations
 
-1. Scaffold `@nexus/db` and install Drizzle ORM, Drizzle Kit, and postgres.js there.
-2. Add `packages/db` layout per [../architecture/DATABASE_SCHEMA.md](../architecture/DATABASE_SCHEMA.md).
-3. Generate and apply migrations per [../database/MIGRATION_STRATEGY.md](../database/MIGRATION_STRATEGY.md).
+Schema lives in `packages/db/src/schema/`; migrations in `packages/db/drizzle/migrations/`. From the repo root:
 
-Until that milestone lands, the app runs **without** a database dependency.
+```sh
+bun run db:migrate    # apply pending migrations (run after every pull)
+bun run db:bootstrap  # once, after the first migrate: create the owner (see below)
+bun run db:generate   # after editing the schema: create a new migration, then review its SQL
+bun run db:check      # validate migration history
+bun run db:studio     # browse the database
+```
 
-### V1 owner bootstrap (when auth + DB exist)
+Database tests: `bun run --filter=@nexus/db test` (runs against `nexus_test`).
 
-- Run **`db:bootstrap`** (M0.1) after migrate: creates sole `users`, `workspaces`, `workspace_members` (`role: owner`), `business_settings` for `OWNER_EMAIL`.
-- Login UI does **not** create tenancy; Auth.js callbacks enforce owner-only sign-in.
-- See [../planning/MASTER_IMPLEMENTATION_PLAN.md](../planning/MASTER_IMPLEMENTATION_PLAN.md) and [../architecture/AUTHENTICATION_AND_SECURITY.md](../architecture/AUTHENTICATION_AND_SECURITY.md).
+Workflow and rules: [../database/MIGRATION_STRATEGY.md](../database/MIGRATION_STRATEGY.md).
+
+The web app reads `DATABASE_URL` from `apps/web/.env.local` (Next.js loads it), so set it there too — same value as `packages/db/.env`. `next build` does not need it; the first database query does.
+
+Check the connection with the running app:
+
+```sh
+curl localhost:3000/api/health           # liveness: {"status":"ok"}
+curl "localhost:3000/api/health?ready=1" # readiness: pings the DB; 503 {"status":"degraded"} if unreachable
+```
+
+### V1 owner bootstrap
+
+After `db:migrate`, provision the single owner. Add the owner email to `packages/db/.env`:
+
+```sh
+OWNER_EMAIL=you@example.com
+```
+
+Then run, from the repo root:
+
+```sh
+bun run db:bootstrap -- --workspace-name "My Studio" --timezone Europe/Berlin
+```
+
+- Creates, in one transaction: the `users` row for `OWNER_EMAIL` (stored lowercase), one workspace, its `workspace_members` row (`role: owner`) and `business_settings` (with the given timezone).
+- Flags are optional: `--workspace-name` defaults to `My workspace`, `--timezone` to `UTC` (must be an IANA zone). Both can be changed later in Settings.
+- **Safe to re-run:** for the same owner it does nothing (or only adds missing `business_settings`). It **refuses** if a different user already exists — V1 has exactly one owner. To start over locally, drop and recreate the database, then `db:migrate` and `db:bootstrap` again.
+- No password is set yet; sign-in arrives with Auth.js.
+- Login UI does **not** create tenancy; Auth.js callbacks enforce owner-only sign-in ([../architecture/AUTHENTICATION_AND_SECURITY.md](../architecture/AUTHENTICATION_AND_SECURITY.md)).
 
 ## Quality checks
 
+The same checks CI runs (`.github/workflows/ci.yml`), from the repo root:
+
 ```sh
-bun x turbo run lint check-types build --filter=@nexus/web
-bun run format
+bun x turbo run lint check-types build   # all packages
+bun run db:migrate                         # migrations apply
+bun run test                               # unit + DB integration tests (needs nexus_test, see above)
+bun run format                             # write formatting
 ```
 
 ## Related docs

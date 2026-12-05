@@ -28,8 +28,6 @@ Future expansion (multi-user, roles, subscriptions) is described in docs and sch
 | Authentication            | Auth.js — Google OAuth, magic links, email/password; **private login** |
 | Validation                | Zod (`@nexus/schemas`)                                                 |
 
-**Out of scope for the data layer:** Prisma, Supabase (as database/ORM platform).
-
 ## Where code lives
 
 | Concern                          | Location                    |

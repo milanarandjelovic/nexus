@@ -49,7 +49,6 @@ Add `--filter=@nexus/db` when the db package exists and changed.
 
 ## What not to do (V1)
 
-- Prisma / Supabase ORM
 - `drizzle-kit push` for shared/production DBs
 - Business queries without `workspace_id`
 - Client portal or open signup endpoints
