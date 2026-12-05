@@ -1,7 +1,7 @@
 /**
  * @nexus/db - server-only data access (PostgreSQL + Drizzle ORM).
  *
- * `db` is exported for initial wiring (bootstrap, health check). Once `scoped(ctx)`
- * lands, app code goes through it and raw `db` access is restricted.
+ * Public API: resolve a `WorkspaceContext` from the session user, then reach
+ * data through `scoped(ctx)`. Tables and the raw `db` client are not exported.
  */
-export { db, type Db } from './client'
+export * from './queries'

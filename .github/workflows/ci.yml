@@ -1,0 +1,83 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres # throwaway CI database, not a real secret
+          POSTGRES_DB: nexus_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d nexus_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      # Ends in _test, so the test preload uses it as-is.
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/nexus_test
+      TURBO_TELEMETRY_DISABLED: 1
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json # packageManager: bun@x.y.z
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # engines.node; next build runs on Node
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            .turbo
+            apps/web/.next/cache
+          key: ${{ runner.os }}-turbo-${{ hashFiles('bun.lock') }}-${{ github.sha }}
+          restore-keys: ${{ runner.os }}-turbo-${{ hashFiles('bun.lock') }}-
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Lint, type-check, build
+        run: bun x turbo run lint check-types build
+
+      - name: Migrations apply on an empty database
+        run: bun run db:migrate
+
+      - name: Committed migrations match the schema
+        run: |
+          snapshot() { find packages/db/drizzle -type f -exec sha256sum {} + | sort; }
+          before="$(snapshot)"
+          bun run db:generate
+          if [ "$before" != "$(snapshot)" ]; then
+            echo "::error::Schema changed without a migration. Run 'bun run db:generate' and commit the result."
+            diff <(echo "$before") <(snapshot) || true
+            exit 1
+          fi
+
+      - name: Test
+        run: bun run test
+
+      - name: Dependency audit (report only)
+        # Report-only until the current high/critical advisories are resolved;
+        # then make this blocking with --audit-level=high.
+        continue-on-error: true
+        run: bun audit --audit-level=high

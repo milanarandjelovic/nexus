@@ -1,4 +1,5 @@
 import { z } from 'zod'
+
 import { nonEmptyString } from './helpers'
 
 export const serverEnvSchema = z.object({
@@ -18,3 +19,13 @@ export const databaseEnvSchema = z.object({
 })
 
 export type DatabaseEnv = z.infer<typeof databaseEnvSchema>
+
+/**
+ * The only account allowed to sign in (V1). Normalized to lowercase, the same
+ * way `users.email` is stored, so comparisons are exact.
+ */
+export const ownerEnvSchema = z.object({
+  OWNER_EMAIL: z.string().trim().toLowerCase().email(),
+})
+
+export type OwnerEnv = z.infer<typeof ownerEnvSchema>
